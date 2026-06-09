@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <BaseLayout title="소개" description="주식주부는 워킹맘을 위한 현실적인 투자 배움 공간입니다.">
@@ -21,7 +22,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       🇺🇸 <strong>아침공부</strong> — 전날 미국 증시를 아침 8시에 정리해 드려요.<br />
       🇰🇷 <strong>저녁공부</strong> — 당일 한국 증시를 오후에 정리해 드려요.
     </p>
-    <p>날짜별·나라별로 정리된 글을 <a href="/">시황 페이지</a>에서 모아 보실 수 있어요.</p>
+    <p>날짜별·나라별로 정리된 글을 <a href={`${base}/`}>시황 페이지</a>에서 모아 보실 수 있어요.</p>
 
     <div class="subscribe-box">
       <p>더 깊은 분석과 콘텐츠는 네이버 프리미엄에서 만나요!</p>

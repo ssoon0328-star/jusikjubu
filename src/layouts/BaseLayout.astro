@@ -8,6 +8,7 @@ interface Props {
 const { title, description } = Astro.props;
 const pageTitle = title ? `${title} | 주식주부` : '주식주부 — 매일 아침·오후 시황 정리';
 const desc = description ?? '워킹맘도 쉽게 읽는 매일 시황 정리. 아침엔 미국, 오후엔 한국 증시를 정리해 드려요.';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
@@ -25,13 +26,13 @@ const desc = description ?? '워킹맘도 쉽게 읽는 매일 시황 정리. �
   <body>
     <header class="site-header">
       <div class="container inner">
-        <a class="brand" href="/">
+        <a class="brand" href={`${base}/`}>
           <span class="logo">주</span>
           <span>주식주부</span>
         </a>
         <nav class="nav">
-          <a href="/">시황</a>
-          <a href="/about">소개</a>
+          <a href={`${base}/`}>시황</a>
+          <a href={`${base}/about/`}>소개</a>
         </nav>
       </div>
     </header>

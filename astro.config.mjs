@@ -1,7 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// 배포 후 무료 주소(Vercel)에 맞춰 site 값을 갱신하세요.
+// GitHub Pages 프로젝트 사이트로 배포: https://<사용자명>.github.io/jusikjubu/
+// site 값은 배포 시 사용자명에 맞춰 자동 갱신됩니다.
 export default defineConfig({
-  site: 'https://jusikjubu.vercel.app',
+  site: 'https://example.github.io',
+  base: '/jusikjubu',
 });
