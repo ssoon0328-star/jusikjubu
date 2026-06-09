@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmtDate = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+const label = (m: string) => (m === 'us' ? '미국' : '한국');
+---
+
+<BaseLayout title={post.data.title} description={post.data.summary}>
+  <article class="container article">
+    <a class="back" href="/">← 목록으로</a>
+    <header class="article-head">
+      <div class="meta">
+        <span class={`badge ${post.data.market}`}>{label(post.data.market)}</span>
+        <span class="date">{fmtDate(post.data.date)}</span>
+      </div>
+      <h1>{post.data.title}</h1>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <div class="subscribe-box">
+      <p>더 깊은 분석이 궁금하다면? 주식주부 네이버 프리미엄 채널에서 만나요 ☺️</p>
+      <a class="btn" href="https://contents.premium.naver.com/" target="_blank" rel="noopener">
+        주식주부 구독하러 가기
+      </a>
+    </div>
+  </article>
+</BaseLayout>
